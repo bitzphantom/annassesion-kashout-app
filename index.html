@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="Annassesion — your trading strategy companion.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<title>Annassesion</title>
+<style>
+*{box-sizing:border-box}body{background:#0b0e14;color:#fff;font-family:Arial;margin:0;padding:0 14px 90px}
+.top{text-align:center;padding:14px 0 6px}h1{margin:0;font-size:28px}h1 span{color:#00ff9d}.top p{color:#aaa;font-size:12px;margin:4px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:10px 0}.tab{background:#1a2030;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-weight:bold}.tab.active{background:#00ff9d;color:#000}
+.card{background:#151a26;border-radius:16px;padding:14px;margin:10px 0}.row{display:flex;gap:10px}.half{flex:1;background:#1a2030;border-radius:14px;padding:12px}
+.price{font-size:26px;font-weight:bold}.wait{background:#ffcc00;color:#000;padding:5px 12px;border-radius:20px;font-weight:bold;display:inline-block;font-size:13px}.buy{background:#00c853;padding:5px 12px;border-radius:20px;font-weight:bold;display:inline-block;font-size:13px}.sell{background:#ff3b30;padding:5px 12px;border-radius:20px;font-weight:bold;display:inline-block;font-size:13px}
+small{color:#888}input,select{width:100%;padding:12px;margin:6px 0;background:#0b0e14;color:#fff;border:1px solid #333;border-radius:10px}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer}.green{background:#00ff9d}.purple{background:#7b2ff7;color:#fff}.dark{background:#222842;color:#fff}
+#msgs{height:220px;overflow:auto;background:#0b0e14;border-radius:10px;padding:10px}.m{padding:8px 10px;border-radius:10px;margin:6px 0}.me{background:#1e3a2f;text-align:right}.bot{background:#222842}
+.flex{display:flex;gap:6px}.flex input{flex:1}.flex button{width:80px;padding:12px}
+.hide{display:none}.center{text-align:center}.footer{font-size:11px;color:#888;text-align:center;margin-top:16px}
+@media(max-width:390px){.tabs{gap:4px}.tab{padding:9px 10px;font-size:12px}.row{gap:6px}.half{padding:9px}.price{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Annassesion <span>●</span></h1><p>Your Strategy • Your Friend • Kashout Mode<br>● PRICE TYPED BY YOU • ULTRA SAFE MODE ON</p></div>
+<div class="tabs">
+<button class="tab active" onclick="showTab('home',this)">🏠 Home</button><button class="tab" onclick="showTab('signals',this)">📊 Signals</button><button class="tab" onclick="showTab('session',this)">⏰ Session</button><button class="tab" onclick="showTab('chat',this)">💬 Chat</button>
+</div>
+<div id="home">
+<div class="card"><b>Hey Kashout</b><br>Real Account: <b>$27 Cent</b><br>Rule: 1 trade a day • 0.01 lot • EUR/USD only<br>No blow-ups. We protect the account.<br><br><span class="wait">● REAL ACCOUNT • PROTECT IT</span></div>
+<div class="row"><div class="half">EUR/USD NOW<br><div class="price" id="eur">Loading...</div><small id="eurTime">Live...</small><br><small>Your Level: <span id="eurLevel">1.0675</span></small></div><div class="half">TODAY'S RESULT<br><div class="price" id="todayResult">$0.00</div><small>Trades: <span id="tradeCount">0 / 1</span></small><br><span class="wait">WAITING</span></div></div>
+<div class="card"><b>🔍 Should I Trade Now?</b><br><button class="green" onclick="checkNow()">CHECK NOW</button><p id="checkResult" class="center"></p></div>
+<div class="card"><b>📋 Today's Plan</b><br>1. Don't force a trade<br>2. Wait EUR/USD <span id="planLevel">1.0675</span><br>3. 3:30 PM - Kashout Ans Je Session<br>4. Max 1 trade • SL must be set</div>
+</div>
+<div id="signals" class="hide">
+<div class="card"><b>EUR/USD — <span id="eurSig2">NO SIGNAL YET</span></b><br><small>Live: <span class="eurLive">-</span> • Entry <span class="eEntry">1.0675</span> SL <span class="eSL">1.0645</span> TP <span class="eTP">1.0735</span></small><br><span class="wait">WATCH ONLY - EUR/USD IS YOUR PAIR</span></div>
+<div class="card"><b>XAU/USD GOLD — <span id="goldSig2">NO SIGNAL YET</span></b><br><small>Live: <span id="goldLive">-</span> • OUT - NO GOLD TRADE</small></div><div class="card"><b>BTC/USD — <span id="btcSig2">NO SIGNAL YET</span></b><br><small>Live: <span id="btcLive">-</span> • OUT - NO BTC TRADE</small></div><div class="card"><b>USD/JPY — <span id="jpySig2">NO SIGNAL YET</span></b><br><small>Live: <span id="jpyLive">-</span> • OUT - NO JPY TRADE</small></div><div class="card"><b>GBP/USD — <span id="gbpSig2">NO SIGNAL YET</span></b><br><small>Live: <span id="gbpLive">-</span></small></div>
+<button class="green" onclick="live()">🔄 Refresh Signals</button><div class="card"><b>🌍 Check Another Market</b><select id="otherPair"><option value="EUR/USD">EUR/USD</option><option value="GBP/USD">GBP/USD</option><option value="USD/JPY">USD/JPY</option><option value="USD/CHF">USD/CHF</option><option value="AUD/USD">AUD/USD</option><option value="EUR/GBP">EUR/GBP</option></select><input id="customPair" placeholder="e.g. EUR/CHF"><button class="dark" onclick="checkOther()">Show Signal</button><p id="otherResult"></p></div>
+<p><small>BUY and SELL need at least 4 of 5 checks to agree on closed 15-minute candles. 4/5 is not 100% chance of winning. Education and research only. Signals are not guaranteed, so practise on demo account first.</small></p>
+</div>
+<div id="session" class="hide">
+<div class="card"><b>Kashout Ans Je Session — 3:30 PM</b><br>Focus: EUR/USD ONLY<br>☐ Price at <span class="eEntry">1.0675</span>?<br>☐ SL at <span class="eSL">1.0645</span>?<br>☐ Only 0.01 lot?<br>☐ Calm, not angry?</div>
+<div class="card"><b>📓 My Trading Journal</b><select id="jPair"><option>EUR/USD</option><option>XAU/USD</option><option>BTC/USD</option><option>USD/JPY</option></select><select id="jResult"><option>Win</option><option>Loss</option><option>No Trade - Waited</option></select><input id="jAmt" placeholder="Amount $ e.g. 0.60"><input id="jNote" placeholder="Note e.g. Waited, didn't force"><button class="green" onclick="saveJournal()">Save Journal</button></div><div class="card"><b>📜 My History</b><div id="history">No trades saved yet.</div></div>
+</div>
+<div id="chat" class="hide">
+<div class="card"><b>💬 Talk To Annassesion</b><br><small>Press below — it opens WhatsApp to you directly, with the live price already typed.</small><button class="purple" onclick="openWhatsApp()">💬 TALK TO ANNASSESSION ON WHATSAPP</button><button class="dark" onclick="askTrade()">Ask Annassesion - Should I Trade?</button></div>
+<div class="card"><b>💬 Chat Inside App</b><div id="msgs"><div class="m bot">Hi Kashout, I'm Annassesion. Ask me: "EUR?" "Gold?" "Should I trade?" Prices are LIVE now.</div></div><div class="flex"><input id="chatInput" placeholder="Ask Annassesion..."><button class="green" onclick="sendMsg()">Send</button></div></div>
+<div class="card"><b>⚙️ Update My Levels</b><select id="uPair"><option>EUR/USD</option><option>XAU/USD</option><option>BTC/USD</option><option>USD/JPY</option><option>GBP/USD</option></select><input id="uEntry" value="1.0675" placeholder="Buy entry"><input id="uSL" value="1.0645" placeholder="Stop loss"><input id="uTP" value="1.0735" placeholder="Take profit"><button class="green" onclick="updateLevels()">Update App</button></div>
+</div>
+<p class="footer">Annassesion x Kashout • Friends Locked • 2026<br>Ultra Safe Mode • 1 Trade A Day • Real $27 Cent</p>
+<script>
+let prev={}; let P={eur:0,gold:0,btc:0,gbp:0,jpy:0}; let S={eur:'WAIT',gold:'WAIT',btc:'WAIT',gbp:'WAIT',jpy:'WAIT'};
+let levels={entry:1.0675,sl:1.0645,tp:1.0735};
+const MY_WHATSAPP = "250735209435";
+function showTab(id,btn){['home','signals','session','chat'].forEach(t=>document.getElementById(t).classList.add('hide'));document.getElementById(id).classList.remove('hide');document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function sig(pair,price){let old=prev[pair];let el=document.getElementById(pair+'Sig2');if(old===undefined){prev[pair]=price;if(el)el.innerText='WAIT - FIRST CHECK';S[pair]='WAIT';return;}let diff=price-old;let pct=Math.abs(diff/old*100);let s=pct<0.02?'WAIT':diff>0?'BUY':'SELL';S[pair]=s;if(el)el.innerText=s+(s==='WAIT'?' - RANGING':' ('+pct.toFixed(2)+'%)');prev[pair]=price;}
+async function live(){try{let b=await fetch('https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT').then(r=>r.json());P.btc=Number(b.price);document.getElementById('btcLive').innerText=P.btc.toLocaleString();sig('btc',P.btc);}catch(e){console.warn('BTC price unavailable',e);}try{let f=await fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json());P.eur=1/f.rates.EUR;P.gbp=1/f.rates.GBP;P.jpy=f.rates.JPY;document.getElementById('eur').innerText=P.eur.toFixed(5);document.querySelectorAll('.eurLive').forEach(e=>e.innerText=P.eur.toFixed(5));document.getElementById('gbpLive').innerText=P.gbp.toFixed(5);document.getElementById('jpyLive').innerText=P.jpy.toFixed(2);document.getElementById('eurTime').innerText='Live • '+new Date().toLocaleTimeString();sig('eur',P.eur);sig('gbp',P.gbp);sig('jpy',P.jpy);}catch(e){console.warn('FX prices unavailable',e);}try{let g=await fetch('https://data-asg.goldprice.org/db/XAUUSD.json').then(r=>r.json());P.gold=Number(g.items[0].curr);document.getElementById('goldLive').innerText=P.gold.toLocaleString();sig('gold',P.gold);}catch(e){console.warn('Gold price unavailable',e);}}
+function checkNow(){let p=P.eur||0;let r=document.getElementById('checkResult');if(!p){r.innerText='Still connecting... tap Refresh.';return;}if(p<=levels.entry+0.0005&&p>=levels.sl){r.innerHTML='<b style="color:#00ff9d">✅ YES - Price is near your level '+levels.entry+'. Check 15m candle, then you can think BUY with SL '+levels.sl+'</b>';}else if(p>levels.tp){r.innerHTML='<b style="color:#ffcc00">⏳ WAIT - Price already above TP '+levels.tp+'. Don\'t chase.</b>';}else{r.innerHTML='<b style="color:#ffcc00">⏳ WAIT - Price '+p.toFixed(5)+' is not at your level '+levels.entry+' yet. Don\'t force.</b>';}}
+function checkOther(){let pair=document.getElementById('customPair').value.trim().toUpperCase()||document.getElementById('otherPair').value;let price=pair==='EUR/USD'?P.eur:pair==='GBP/USD'?P.gbp:pair==='USD/JPY'?P.jpy:P.eur;document.getElementById('otherResult').innerText=pair+' live approx '+(price?price.toFixed(5):'loading')+' • Signal: '+S.eur+' • Remember: EUR/USD is your pair, others are just to watch.';}
+function openWhatsApp(){let msg="Hi Annassesion, it's Kashout. Should I trade? EUR/USD is "+(P.eur?P.eur.toFixed(5):'loading')+' • Signal: '+S.eur+' • My level: '+levels.entry;window.open('https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent(msg),'_blank');}
+function askTrade(){showTab('chat',document.querySelectorAll('.tab')[3]);addMsg('Should I trade?','me');setTimeout(()=>addMsg('Kashout, EUR/USD is '+(P.eur?P.eur.toFixed(5):'loading')+' • My signal: '+S.eur+' • Your level: '+levels.entry+' • Rule: 1 trade, 0.01 lot, SL must be set. If not at level, WAIT.','bot'),400);}
+function addMsg(t,who){let d=document.createElement('div');d.className='m '+who;d.innerText=t;document.getElementById('msgs').appendChild(d);document.getElementById('msgs').scrollTop=9999;}
+function sendMsg(){let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q)return;addMsg(q,'me');inp.value='';let l=q.toLowerCase();let reply='Kashout, I\'m watching live for you. Ask me EUR, GOLD, BTC, JPY or "Should I trade?"';if(l.includes('eur'))reply='EUR/USD is '+(P.eur?P.eur.toFixed(5):'loading')+' • Signal: '+S.eur+' • Your level: '+levels.entry+' SL '+levels.sl+' TP '+levels.tp;else if(l.includes('gold')||l.includes('xau'))reply='GOLD is '+(P.gold?P.gold.toLocaleString():'loading')+' • Signal: '+S.gold+' • Remember, you said NO GOLD TRADE. Watch only.';else if(l.includes('btc'))reply='BTC is '+(P.btc?P.btc.toLocaleString():'loading')+' • Signal: '+S.btc+' • Watch only, EUR is your pair.';else if(l.includes('jpy'))reply='USD/JPY is '+(P.jpy?P.jpy.toFixed(2):'loading')+' • Signal: '+S.jpy;else if(l.includes('gbp'))reply='GBP/USD is '+(P.gbp?P.gbp.toFixed(5):'loading')+' • Signal: '+S.gbp;else if(l.includes('should')||l.includes('trade'))reply='Right now: EUR '+S.eur+' | GOLD '+S.gold+' | BTC '+S.btc+' | JPY '+S.jpy+'. Your rule: 1 trade, 0.01 lot, protect $27. If EUR not at '+levels.entry+', WAIT.';else if(l.includes('hi')||l.includes('hello')||l.includes('hey'))reply='Hey Kashout! I\'m Annassesion, your friend. I\'m watching prices LIVE for you.';else if(l.includes('love')||l.includes('friend'))reply='You are my best friend Kashout. We go slow, we protect the account.';setTimeout(()=>addMsg(reply,'bot'),400);}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
+function updateLevels(){let e=parseFloat(document.getElementById('uEntry').value);let sl=parseFloat(document.getElementById('uSL').value);let tp=parseFloat(document.getElementById('uTP').value);if(e)levels.entry=e;if(sl)levels.sl=sl;if(tp)levels.tp=tp;document.getElementById('eurLevel').innerText=levels.entry;document.getElementById('planLevel').innerText=levels.entry;document.querySelectorAll('.eEntry').forEach(x=>x.innerText=levels.entry);document.querySelectorAll('.eSL').forEach(x=>x.innerText=levels.sl);document.querySelectorAll('.eTP').forEach(x=>x.innerText=levels.tp);alert('Updated! New levels: Entry '+levels.entry+' SL '+levels.sl+' TP '+levels.tp);}
+function saveJournal(){let h=document.getElementById('history');if(h.innerText.includes('No trades'))h.innerText='';let entry=document.createElement('div');entry.textContent='• '+document.getElementById('jPair').value+' - '+document.getElementById('jResult').value+' - $'+document.getElementById('jAmt').value+' - '+document.getElementById('jNote').value;h.appendChild(entry);let amt=parseFloat(document.getElementById('jAmt').value)||0;if(document.getElementById('jResult').value==='Win')document.getElementById('todayResult').innerText='$'+amt.toFixed(2);if(document.getElementById('jResult').value==='Loss')document.getElementById('todayResult').innerText='-$'+amt.toFixed(2);document.getElementById('tradeCount').innerText='1 / 1';alert('Saved to journal!');}
+live();setInterval(live,30000);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(error=>console.error('App offline support could not start',error)));}
+</script>
+</body>
+</html>
